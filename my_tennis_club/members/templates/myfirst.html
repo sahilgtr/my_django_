@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor Appointment Booking</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #8343cc, #7bacd3);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: #8282ac;
+      padding: 25px 30px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(20, 19, 19, 0.12);
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: space-between;
+    }
+
+    form input, form select, form textarea {
+      flex: 1 1 48%;
+      padding: 12px 14px;
+      border: 2px solid #130f0f;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+    }
+
+    form textarea {
+      flex: 1 1 100%;
+      height: 80px;
+    }
+
+    form input:focus, form select:focus, form textarea:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    form button {
+      padding: 14px 24px;
+      background-color: #000000;
+      color: white;
+      border: none;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex: 1 1 100%;
+      max-width: 220px;
+      margin: 0 auto;
+      display: block;
+      transition: background-color 0.3s ease;
+    }
+
+    form button:hover {
+      background-color: #11dd2c;
+    }
+
+    .appointment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .appointment-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #95c943;
+      padding: 20px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .appointment-card:hover {
+      transform: scale(1.01);
+    }
+
+    .info {
+      flex: 1;
+    }
+
+    .info p {
+      margin-bottom: 6px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .status {
+      text-align: right;
+      min-width: 150px;
+    }
+
+    .status p {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .status .pending {
+      color: #ff9800;
+      font-weight: bold;
+    }
+
+    .status .approved {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    .status .rejected {
+      color: #f44336;
+      font-weight: bold;
+    }
+
+    .status .fee {
+      color: #555;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .appointment-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .status {
+        text-align: left;
+      }
+
+      form input, form select {
+        flex: 1 1 100%;
+      }
+
+      form button {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👨‍⚕️ Book Your Doctor Appointment</h1>
+
+    <form id="appointment-form">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="date" id="date" required />
+      <input type="time" id="time" required />
+      <select id="service" required>
+        <option value="" disabled selected>Select a Service</option>
+        <option value="consultation">Consultation</option>
+        <option value="checkup">General Checkup</option>
+        <option value="therapy">Therapy Session</option>
+        <option value="other">Other</option>
+      </select>
+      <textarea id="notes" placeholder="Briefly describe your illness or concerns"></textarea>
+      <button type="submit">Book Appointment</button>
+    </form>
+
+    <h2>🔔 Upcoming Appointments</h2>
+    <div class="appointment-list" id="appointment-list">
+      <!-- Static appointments to start -->
+      <div class="appointment-card">
+        <div class="info">
+          <p><strong>Patient:</strong> John Doe</p>
+          <p><strong>Date:</strong> 2025-10-21 | <strong>Time:</strong> 10:00 AM</p>
+          <p><strong>Service:</strong> General Checkup</p>
+          <p><em>Notes:</em> Feeling tired lately</p>
+        </div>
+        <div class="status">
+          <p class="approved">✅ Approved</p>
+          <p class="fee">💲 Fee: $50</p>
+        </div>
+      </div>
+
+      <div class="appointment-card">
+        <div class="info">
+          <p><strong>Patient:</strong> Sarah Ali</p>
+          <p><strong>Date:</strong> 2025-10-22 | <strong>Time:</strong> 2:30 PM</p>
+          <p><strong>Service:</strong> Therapy Session</p>
+          <p><em>Notes:</em> Anxiety and stress issues</p>
+        </div>
+        <div class="status">
+          <p class="pending">⏳ Pending</p>
+          <p class="fee">💲 Fee: $70</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('appointment-form');
+    const list = document.getElementById('appointment-list');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Get form values
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const date = form.date.value;
+      const time = form.time.value;
+      const service = form.service.value;
+      const notes = form.notes.value.trim();
+
+      // Create new appointment card div
+      const card = document.createElement('div');
+      card.className = 'appointment-card';
+
+      card.innerHTML = `
+        <div class="info">
+          <p><strong>Patient:</strong> ${name}</p>
+          <p><strong>Date:</strong> ${date} | <strong>Time:</strong> ${time}</p>
+          <p><strong>Service:</strong> ${service.charAt(0).toUpperCase() + service.slice(1)}</p>
+          <p><em>Notes:</em> ${notes ? notes : 'N/A'}</p>
+        </div>
+        <div class="status">
+          <p class="pending">⏳ Pending</p>
+          <p class="fee">💲 Fee: TBD</p>
+        </div>
+      `;
+
+      // Add to list at the top
+      list.prepend(card);
+
+      // Reset form
+      form.reset();
+    });
+  </script>
+</body>
+</html>
